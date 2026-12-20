@@ -1,0 +1,42 @@
+test_edited_line_fails (tests.test_shieldstamp.ExcerptTests.test_edited_line_fails) ... ok
+test_excerpt_deadline (tests.test_shieldstamp.ExcerptTests.test_excerpt_deadline) ... ok
+test_excerpt_needs_the_stamped_file (tests.test_shieldstamp.ExcerptTests.test_excerpt_needs_the_stamped_file) ... ok
+test_hidden_lines_and_secrets_are_not_in_the_excerpt (tests.test_shieldstamp.ExcerptTests.test_hidden_lines_and_secrets_are_not_in_the_excerpt) ... ok
+test_lines_from_two_documents_cannot_be_mixed (tests.test_shieldstamp.ExcerptTests.test_lines_from_two_documents_cannot_be_mixed) ... ok
+test_moved_line_fails (tests.test_shieldstamp.ExcerptTests.test_moved_line_fails) ... ok
+test_one_line_verifies_against_the_real_transaction (tests.test_shieldstamp.ExcerptTests.test_one_line_verifies_against_the_real_transaction) ... ok
+test_several_lines_and_last_line_without_newline (tests.test_shieldstamp.ExcerptTests.test_several_lines_and_last_line_without_newline) ... ok
+test_lines_root_binds_content_and_order (tests.test_shieldstamp.LineTreeTests.test_lines_root_binds_content_and_order) ... ok
+test_split_keeps_every_byte (tests.test_shieldstamp.LineTreeTests.test_split_keeps_every_byte) ... ok
+test_rejects_other_memos (tests.test_shieldstamp.MemoTests.test_rejects_other_memos) ... ok
+test_roundtrip_with_zero_padding (tests.test_shieldstamp.MemoTests.test_roundtrip_with_zero_padding) ... ok
+test_bad_inputs (tests.test_shieldstamp.MerkleTests.test_bad_inputs) ... ok
+test_every_leaf_reaches_root_for_1_to_17_leaves (tests.test_shieldstamp.MerkleTests.test_every_leaf_reaches_root_for_1_to_17_leaves) ... ok
+test_leaf_and_node_are_domain_separated (tests.test_shieldstamp.MerkleTests.test_leaf_and_node_are_domain_separated) ... ok
+test_salt_changes_leaf (tests.test_shieldstamp.MerkleTests.test_salt_changes_leaf) ... ok
+test_single_leaf_root_is_leaf (tests.test_shieldstamp.MerkleTests.test_single_leaf_root_is_leaf) ... ok
+test_wrong_sibling_side_breaks_path (tests.test_shieldstamp.MerkleTests.test_wrong_sibling_side_breaks_path) ... ok
+test_disclosed_key_opens_exactly_the_stamp_note (tests.test_shieldstamp.RustCoreTests.test_disclosed_key_opens_exactly_the_stamp_note) ... ok
+test_garbage_rejected (tests.test_shieldstamp.RustCoreTests.test_garbage_rejected) ... ok
+test_no_transparent_parts (tests.test_shieldstamp.RustCoreTests.test_no_transparent_parts) ... ok
+test_other_key_opens_nothing (tests.test_shieldstamp.RustCoreTests.test_other_key_opens_nothing) ... ok
+test_txid_recomputed_from_raw_bytes (tests.test_shieldstamp.RustCoreTests.test_txid_recomputed_from_raw_bytes) ... ok
+test_uivk_derived_from_ufvk_matches_receipt (tests.test_shieldstamp.RustCoreTests.test_uivk_derived_from_ufvk_matches_receipt) ... ok
+test_all_three_documents_verify (tests.test_shieldstamp.VerifyTests.test_all_three_documents_verify) ... ok
+test_block_not_in_best_chain_fails (tests.test_shieldstamp.VerifyTests.test_block_not_in_best_chain_fails) ... ok
+test_deadlines (tests.test_shieldstamp.VerifyTests.test_deadlines) ... ok
+test_forged_root_in_receipt_does_not_help (tests.test_shieldstamp.VerifyTests.test_forged_root_in_receipt_does_not_help) ... ok
+test_min_confirmations (tests.test_shieldstamp.VerifyTests.test_min_confirmations) ... ok
+test_modified_document_fails (tests.test_shieldstamp.VerifyTests.test_modified_document_fails) ... ok
+test_node_serving_other_bytes_is_caught (tests.test_shieldstamp.VerifyTests.test_node_serving_other_bytes_is_caught) ... ok
+test_other_document_with_this_receipt_fails (tests.test_shieldstamp.VerifyTests.test_other_document_with_this_receipt_fails) ... ok
+test_receipt_claiming_earlier_block_fails (tests.test_shieldstamp.VerifyTests.test_receipt_claiming_earlier_block_fails) ... ok
+test_receipt_reveals_no_other_document (tests.test_shieldstamp.VerifyTests.test_receipt_reveals_no_other_document) ... ok
+test_unknown_format (tests.test_shieldstamp.VerifyTests.test_unknown_format) ... ok
+test_unknown_transaction_fails (tests.test_shieldstamp.VerifyTests.test_unknown_transaction_fails) ... ok
+test_wrong_viewing_key_fails (tests.test_shieldstamp.VerifyTests.test_wrong_viewing_key_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.106s
+
+OK

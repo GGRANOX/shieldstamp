@@ -1,0 +1,80 @@
+1
+00:00:07,000 --> 00:00:15,569
+A researcher has a thesis draft, results and analysis code, and wants proof they existed today.
+
+2
+00:00:15,569 --> 00:00:21,031
+Every line of every file gets its own salt. Lines form a tree per file; files form one batch tree.
+
+3
+00:00:21,031 --> 00:00:25,875
+A fresh Orchard account receives the stamp, so its viewing key can open this one note only.
+
+4
+00:00:25,875 --> 00:00:30,719
+The batch root goes into the encrypted memo of one shielded Orchard-to-Orchard transaction.
+
+5
+00:00:30,719 --> 00:00:36,975
+The transaction is mined. One receipt per file is written; no file leaves the laptop.
+
+6
+00:00:38,475 --> 00:00:45,800
+Any other node sees no transparent parts, no amounts and no readable memo: only two Orchard actions.
+
+7
+00:00:50,000 --> 00:00:58,238
+Later, the researcher gives a reviewer one file and its receipt. Nothing else.
+
+8
+00:00:58,238 --> 00:01:03,175
+The reviewer uses their own node. The txid is recomputed from the raw bytes with librustzcash.
+
+9
+00:01:03,175 --> 00:01:07,425
+The disclosed viewing key decrypts the memo, which commits to this file.
+
+10
+00:01:07,425 --> 00:01:13,425
+Verified: the draft existed before the Build Weekend deadline. The other two files stay private.
+
+11
+00:01:13,425 --> 00:01:20,206
+The highlight: prove one sentence and keep the rest of the thesis secret.
+
+12
+00:01:20,206 --> 00:01:28,213
+The excerpt holds only line 3, its own salt and its Merkle path. No other line, no file hash.
+
+13
+00:01:28,213 --> 00:01:33,900
+The reviewer checks that exactly this line, at this position, was in the stamped file.
+
+14
+00:01:33,900 --> 00:01:39,744
+Verified on chain. The hidden lines cannot even be guessed, because each has a secret salt.
+
+15
+00:01:39,744 --> 00:01:46,819
+Now someone changes one number in the draft…
+
+16
+00:01:46,819 --> 00:01:51,600
+…and the file no longer matches what was sealed on chain.
+
+17
+00:01:51,600 --> 00:01:58,400
+A forged receipt tries to claim an earlier date.
+
+18
+00:01:58,400 --> 00:02:04,019
+The block on the reviewer's own node decides the date, not the receipt.
+
+19
+00:02:04,019 --> 00:02:17,394
+The receipt: salts, a Merkle path, the txid and a viewing key for one note. No spending key.
+
+20
+00:02:17,394 --> 00:02:24,431
+37 unit tests, including a real regtest transaction replayed through librustzcash and orchard.
+

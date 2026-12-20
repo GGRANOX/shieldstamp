@@ -1,0 +1,17 @@
+[package]
+name = "zs-crypto"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "ShieldStamp verifier core: parse a Zcash v5 transaction, compute its txid (ZIP-244) and decrypt Orchard outputs with a disclosed Orchard incoming viewing key."
+
+[dependencies]
+zcash_primitives = "0.32"
+zcash_protocol = "0.12"
+zcash_address = "0.15"
+orchard = "0.17"
+hex = "0.4"
+serde_json = "1"
+
+[profile.release]
+opt-level = 2

@@ -1,0 +1,121 @@
+{"t": 0.0, "kind": "scene", "text": "1. A researcher stamps three files privately"}
+{"t": 0.0, "kind": "cmd", "text": "$ ls -l thesis-draft-v3.md results.csv analysis.py"}
+{"t": 0.0, "kind": "out", "text": "-rw-r--r-- 1 root root  72 Dec 20 16:50 analysis.py"}
+{"t": 0.0, "kind": "out", "text": "-rw-r--r-- 1 root root  54 Dec 20 16:50 results.csv"}
+{"t": 0.0, "kind": "out", "text": "-rw-r--r-- 1 root root 135 Dec 20 16:50 thesis-draft-v3.md"}
+{"t": 0.0, "kind": "cmd", "text": "$ shieldstamp stamp thesis-draft-v3.md results.csv analysis.py --out receipts"}
+{"t": 0.08, "kind": "out", "text": "STAMP 3 file(s) in one shielded transaction"}
+{"t": 0.08, "kind": "out", "text": "  hashed  thesis-draft-v3.md           sha256 e5df4eac78feaf83\u2026  salt 2befdbb3\u2026"}
+{"t": 0.08, "kind": "out", "text": "  hashed  results.csv                  sha256 50b8c65d3ce3472b\u2026  salt 0149ad5f\u2026"}
+{"t": 0.08, "kind": "out", "text": "  hashed  analysis.py                  sha256 4288f1842589e887\u2026  salt fca0ee6a\u2026"}
+{"t": 0.08, "kind": "out", "text": "  merkle root f003a7c0903e6802c53740fdd79017ff86e0161f3c849deba04f161f5248e529"}
+{"t": 0.11, "kind": "out", "text": "  fresh Orchard account #1  uregtest1v59klrdd9xfdhhm38zawc\u2026"}
+{"t": 3.63, "kind": "out", "text": "  sent shielded tx 2790f59386ed0e17c896b5d2afe073bc97d110066683c21af38b49c740e7cef6"}
+{"t": 3.63, "kind": "out", "text": "  encrypted memo: SHIELDSTAMP1 f003a7c0903e6802c53740fdd79017ff86e0161f3c849deba04f161f5248e529 3"}
+{"t": 3.63, "kind": "out", "text": "  waiting for a block\u2026"}
+{"t": 7.65, "kind": "out", "text": "  mined in block 114 at 2026-12-20 16:50:31 UTC"}
+{"t": 7.65, "kind": "out", "text": "  receipt receipts/thesis-draft-v3.md.shieldstamp.json"}
+{"t": 7.65, "kind": "out", "text": "  receipt receipts/results.csv.shieldstamp.json"}
+{"t": 7.65, "kind": "out", "text": "  receipt receipts/analysis.py.shieldstamp.json"}
+{"t": 7.66, "kind": "scene", "text": "2. What everyone else on the network sees"}
+{"t": 7.66, "kind": "cmd", "text": "$ shieldstamp inspect 2790f59386ed0e17c896b5d2afe073bc97d110066683c21af38b49c740e7cef6"}
+{"t": 7.74, "kind": "out", "text": "PUBLIC VIEW of 2790f59386ed0e17c896b5d2afe073bc97d110066683c21af38b49c740e7cef6 (what anyone on the network sees)"}
+{"t": 7.74, "kind": "out", "text": "  block 114, version 5, size 9165 bytes"}
+{"t": 7.74, "kind": "out", "text": "  transparent inputs 0, outputs 0"}
+{"t": 7.74, "kind": "out", "text": "  sapling spends 0, outputs 0"}
+{"t": 7.74, "kind": "out", "text": "  orchard actions 2, value balance 0.00010000 (= the fee)"}
+{"t": 7.74, "kind": "out", "text": "  action 0 encCiphertext 4e9ed7888db811ebdc7585b809659facd11acd94303e40af\u2026 (580 bytes, unreadable)"}
+{"t": 7.74, "kind": "out", "text": "  sender, receiver, amounts and memos: not visible"}
+{"t": 7.76, "kind": "wait", "text": "fast-forward: waiting for 5 more blocks (about 15 s on regtest)"}
+{"t": 24.83, "kind": "scene", "text": "3. Later: a reviewer checks one file on their own node"}
+{"t": 24.83, "kind": "cmd", "text": "$ ls"}
+{"t": 24.83, "kind": "out", "text": "thesis-draft-v3.md"}
+{"t": 24.83, "kind": "out", "text": "thesis-draft-v3.md.shieldstamp.json"}
+{"t": 24.83, "kind": "cmd", "text": "$ shieldstamp verify thesis-draft-v3.md thesis-draft-v3.md.shieldstamp.json --deadline 2026-12-20T18:59:00Z --min-confirmations 6"}
+{"t": 24.91, "kind": "out", "text": "VERIFY thesis-draft-v3.md with thesis-draft-v3.md.shieldstamp.json on my own node"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 document hash          sha256 e5df4eac78feaf83\u2026, 3 salted lines match the receipt"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 merkle path            salted leaf -> root f003a7c0903e6802\u2026 (2 steps)"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 transaction on chain   txid 2790f59386ed0e17\u2026 recomputed from raw bytes (v5, 2 Orchard actions)"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 mined in block         block 114 at 2026-12-20 16:50:31 UTC, 6 confirmations"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 encrypted memo         Orchard action 1 decrypts to SHIELDSTAMP1 f003a7c0903e6802\u2026 (batch of 3)"}
+{"t": 24.92, "kind": "out", "text": "  \u2713 before deadline        block time 2026-12-20 16:50:31 UTC vs deadline 2026-12-20 18:59:00 UTC"}
+{"t": 24.92, "kind": "out", "text": "VERIFIED: thesis-draft-v3.md existed no later than block 114 (2026-12-20 16:50:31 UTC)"}
+{"t": 24.94, "kind": "scene", "text": "4. Prove one sentence, keep the thesis secret"}
+{"t": 24.94, "kind": "note", "text": "the reviewer of a paper only needs the headline result, not the whole draft"}
+{"t": 24.94, "kind": "cmd", "text": "$ shieldstamp excerpt thesis-draft-v3.md thesis-draft-v3.md.shieldstamp.json --lines 3 --out result.excerpt.json"}
+{"t": 25.01, "kind": "out", "text": "EXCERPT of thesis-draft-v3.md: 1 line(s) disclosed, 2 hidden"}
+{"t": 25.01, "kind": "out", "text": "  line 3: Main result: word error rate 11.2% on the test set with 40% less compute."}
+{"t": 25.01, "kind": "out", "text": "  wrote result.excerpt.json (no document hash, no line seed, no other line)"}
+{"t": 25.02, "kind": "cmd", "text": "$ shieldstamp verify-excerpt result.excerpt.json --deadline 2026-12-20T18:59:00Z"}
+{"t": 25.1, "kind": "out", "text": "VERIFY EXCERPT result.excerpt.json on my own node"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 disclosed lines        line 3 of 3 -> lines root 4bd09d6f03fb575b\u2026"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 merkle path            salted leaf -> root f003a7c0903e6802\u2026 (2 steps)"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 transaction on chain   txid 2790f59386ed0e17\u2026 recomputed from raw bytes (v5, 2 Orchard actions)"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 mined in block         block 114 at 2026-12-20 16:50:31 UTC, 6 confirmations"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 encrypted memo         Orchard action 1 decrypts to SHIELDSTAMP1 f003a7c0903e6802\u2026 (batch of 3)"}
+{"t": 25.11, "kind": "out", "text": "  \u2713 before deadline        block time 2026-12-20 16:50:31 UTC vs deadline 2026-12-20 18:59:00 UTC"}
+{"t": 25.11, "kind": "out", "text": "  \u201cMain result: word error rate 11.2% on the test set with 40% less compute.\u201d"}
+{"t": 25.11, "kind": "out", "text": "VERIFIED: line(s) 3 of thesis-draft-v3.md existed no later than block 114 (2026-12-20 16:50:31 UTC); 2 other lines stay hidden"}
+{"t": 25.13, "kind": "scene", "text": "5. Tampering is caught"}
+{"t": 25.13, "kind": "note", "text": "edit: the result in the draft is changed from 11.2% to 9.8%"}
+{"t": 25.13, "kind": "cmd", "text": "$ shieldstamp verify thesis-draft-v3.md thesis-draft-v3.md.shieldstamp.json"}
+{"t": 25.2, "kind": "out", "text": "VERIFY thesis-draft-v3.md with thesis-draft-v3.md.shieldstamp.json on my own node"}
+{"t": 25.21, "kind": "out", "text": "  \u2717 document hash          sha256 44472ba5ef6b0e10\u2026, 3 salted lines do NOT match (receipt sha256 e5df4eac78feaf83\u2026)"}
+{"t": 25.21, "kind": "out", "text": "  \u2717 merkle path            salted leaf -> root 5be4c6eced751823\u2026 (2 steps), does NOT match the receipt root"}
+{"t": 25.21, "kind": "out", "text": "  \u2713 transaction on chain   txid 2790f59386ed0e17\u2026 recomputed from raw bytes (v5, 2 Orchard actions)"}
+{"t": 25.21, "kind": "out", "text": "  \u2713 mined in block         block 114 at 2026-12-20 16:50:31 UTC, 6 confirmations"}
+{"t": 25.21, "kind": "out", "text": "  \u2717 encrypted memo         Orchard action 1 decrypts to SHIELDSTAMP1 f003a7c0903e6802\u2026 (batch of 3), root does NOT match"}
+{"t": 25.21, "kind": "out", "text": "NOT VERIFIED"}
+{"t": 25.23, "kind": "note", "text": "edit: a forged receipt claims the file was stamped one day earlier, in block 101"}
+{"t": 25.23, "kind": "cmd", "text": "$ shieldstamp verify thesis-draft-v3.md forged.shieldstamp.json"}
+{"t": 25.32, "kind": "out", "text": "VERIFY thesis-draft-v3.md with forged.shieldstamp.json on my own node"}
+{"t": 25.33, "kind": "out", "text": "  \u2713 document hash          sha256 e5df4eac78feaf83\u2026, 3 salted lines match the receipt"}
+{"t": 25.33, "kind": "out", "text": "  \u2713 merkle path            salted leaf -> root f003a7c0903e6802\u2026 (2 steps)"}
+{"t": 25.33, "kind": "out", "text": "  \u2713 transaction on chain   txid 2790f59386ed0e17\u2026 recomputed from raw bytes (v5, 2 Orchard actions)"}
+{"t": 25.33, "kind": "out", "text": "  \u2717 mined in block         block 114 at 2026-12-20 16:50:31 UTC, 6 confirmations, receipt height/time wrong"}
+{"t": 25.33, "kind": "out", "text": "  \u2713 encrypted memo         Orchard action 1 decrypts to SHIELDSTAMP1 f003a7c0903e6802\u2026 (batch of 3)"}
+{"t": 25.33, "kind": "out", "text": "NOT VERIFIED"}
+{"t": 25.35, "kind": "scene", "text": "6. What the reviewer received"}
+{"t": 25.35, "kind": "cmd", "text": "$ python3 -m json.tool thesis-draft-v3.md.shieldstamp.json | cut -c1-110"}
+{"t": 25.38, "kind": "out", "text": "{"}
+{"t": 25.38, "kind": "out", "text": "    \"format\": \"shieldstamp-receipt/2\","}
+{"t": 25.38, "kind": "out", "text": "    \"network\": \"regtest\","}
+{"t": 25.38, "kind": "out", "text": "    \"document\": {"}
+{"t": 25.38, "kind": "out", "text": "        \"name\": \"thesis-draft-v3.md\","}
+{"t": 25.38, "kind": "out", "text": "        \"size\": 135,"}
+{"t": 25.38, "kind": "out", "text": "        \"sha256\": \"e5df4eac78feaf8352170b40b6c989ce090a079a1bb604d1e95ba255cf3feb22\","}
+{"t": 25.38, "kind": "out", "text": "        \"lines\": 3"}
+{"t": 25.38, "kind": "out", "text": "    },"}
+{"t": 25.38, "kind": "out", "text": "    \"commitment\": {"}
+{"t": 25.38, "kind": "out", "text": "        \"salt\": \"2befdbb344cb57894e611486cddd4dae94baf01e2a70a023adcc3738c3afef65\","}
+{"t": 25.38, "kind": "out", "text": "        \"line_seed\": \"76c5a2cbf3139fed1e8ab793b5b28b92466533c6b917dd6a705fea89e81f7916\","}
+{"t": 25.38, "kind": "out", "text": "        \"lines_root\": \"4bd09d6f03fb575bb7439ee62383049d1649343cb4355339a08eb0f4ae986487\","}
+{"t": 25.38, "kind": "out", "text": "        \"merkle_path\": ["}
+{"t": 25.38, "kind": "out", "text": "            {"}
+{"t": 25.38, "kind": "out", "text": "                \"side\": \"R\","}
+{"t": 25.38, "kind": "out", "text": "                \"hash\": \"13900add8b7909ef4e293dd3c9341e92fc5c1f4a621d28df26961372af96d1dc\""}
+{"t": 25.38, "kind": "out", "text": "            },"}
+{"t": 25.38, "kind": "out", "text": "            {"}
+{"t": 25.38, "kind": "out", "text": "                \"side\": \"R\","}
+{"t": 25.38, "kind": "out", "text": "                \"hash\": \"24b2f54cd494de96381c07c323a02b1ca964b52d429b0595f80935e91e9d15e2\""}
+{"t": 25.38, "kind": "out", "text": "            }"}
+{"t": 25.38, "kind": "out", "text": "        ],"}
+{"t": 25.38, "kind": "out", "text": "        \"root\": \"f003a7c0903e6802c53740fdd79017ff86e0161f3c849deba04f161f5248e529\","}
+{"t": 25.38, "kind": "out", "text": "        \"batch_size\": 3"}
+{"t": 25.38, "kind": "out", "text": "    },"}
+{"t": 25.38, "kind": "out", "text": "    \"anchor\": {"}
+{"t": 25.38, "kind": "out", "text": "        \"txid\": \"2790f59386ed0e17c896b5d2afe073bc97d110066683c21af38b49c740e7cef6\","}
+{"t": 25.38, "kind": "out", "text": "        \"block_hash\": \"08537bd95406de1b13afcff36138d7b097e8433bb33608dc37bcaa5ad72fd3c7\","}
+{"t": 25.38, "kind": "out", "text": "        \"height\": 114,"}
+{"t": 25.38, "kind": "out", "text": "        \"block_time\": 1797785431"}
+{"t": 25.38, "kind": "out", "text": "    },"}
+{"t": 25.38, "kind": "out", "text": "    \"disclosure\": {"}
+{"t": 25.38, "kind": "out", "text": "        \"orchard_uivk\": \"uivkregtest19ck5ph073efx5q88v78kqylja8xjjsprt0vuk7kua60wug6ttu5cqhukh8yh5wxesvwrtyxd4"}
+{"t": 25.38, "kind": "out", "text": "    }"}
+{"t": 25.38, "kind": "out", "text": "}"}
+{"t": 25.38, "kind": "scene", "text": "7. Tests"}
+{"t": 25.38, "kind": "cmd", "text": "$ python3 -m unittest discover -s tests -t . 2>&1 | tail -4"}
+{"t": 25.54, "kind": "out", "text": "----------------------------------------------------------------------"}
+{"t": 25.54, "kind": "out", "text": "Ran 37 tests in 0.098s"}
+{"t": 25.54, "kind": "out", "text": ""}
+{"t": 25.54, "kind": "out", "text": "OK"}
